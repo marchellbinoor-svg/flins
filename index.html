@@ -187,7 +187,7 @@ bgm.volume=.75;try{const p=bgm.play();if(p&&p.then)p.then(()=>{on=1;lab()}).catc
 $('#enter').onclick=()=>{setMusic(1);show('intro')};
 let step=0,tok=0;
 function start(i){step=i;tok++;const A=$('#arena');A.innerHTML='';A.className='';A.style.cssText='';$('#next').classList.add('hide');$('#gt').textContent=meta[i][0];$('#gh').textContent=meta[i][1];$('#gn').textContent='Game '+(i+1)+' of 5';$('#dots').innerHTML=[0,1,2,3,4].map(k=>`<i class="${k<=i?'d':''}"></i>`).join('');$('#next').textContent=i<4?'On to game '+(i+2):'Open the letter';show('game');[g1,g2,g3b,g4,g5][i](tok)}
-function done(){burst(innerWidth/2,innerHeight*.45,90);if(step<4){const s=step,o=document.createElement('div');o.className='po tst';o.innerHTML=`<div class='pc'><h3>Game ${s+1} complete!</h3><p>${['Pop pop hooray!','You have a great memory!','Make it count!','Lovely notes!'][s]}</p></div>`;document.body.append(o);setTimeout(()=>{o.remove();if(step==s)start(s+1)},2000)}else $('#next').classList.remove('hide')}
+function done(){burst(innerWidth/2,innerHeight*.45,90);if(step<4){const s=step,o=document.createElement('div');o.className='po tst';o.innerHTML=`<div class='pc'><h3>Game ${s+1} complete!</h3><p>${['You did it!','You have a great memory!','Make it count!','Lovely notes!'][s]}</p></div>`;document.body.append(o);setTimeout(()=>{o.remove();if(step==s)start(s+1)},2000)}else $('#next').classList.remove('hide')}
 $('#go').onclick=()=>start(0);
 $('#next').onclick=()=>step<4?start(step+1):finale();
 $('#again').onclick=()=>{setMusic(0);try{window.close()}catch(e){}show('bye')};
